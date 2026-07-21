@@ -1,18 +1,29 @@
-<html>
-    <head>
-        <meta charset="utf-8">
-        <title> Django CMS </title>
-    </head>
-    <body>
-        <h1> Welcome to MyBlog </h1>
-        <hr>
-        {{ posts }}
-        {% for post in posts %}
-            <h1> {{ post.title }}</h1>
-            <small> {{ post.content }} </small>
-            <hr/>
-            <h6> {{ post.slug }} | {{post.pub_date}} </h6>
-        {% endfor %}
-        <h3>現在時間: {{ now }}</h3>
-    </body>
-</html>
+{% extends "base.html" %}
+{% load markdown_extras %}
+
+{% block 'content' %}
+
+    <!-- 發表文章按鈕（僅登入者可見） -->
+    {% if user.is_authenticated %}
+    <div style="text-align:right; margin-bottom: 1rem;">
+        <a href="/article/create/"
+           style="display:inline-block; padding:0.6rem 1.4rem; background:linear-gradient(135deg,#6366f1,#a855f7); color:white; border-radius:8px; text-decoration:none; font-weight:600;">
+            ✍️ 發表文章
+        </a>
+    </div>
+    {% endif %}
+
+    <!-- 文章列表 -->
+    {% for post in posts %}
+        <h1>{{ post.title }}</h1>
+        <small>{{ post.pub_date }} {% if post.author %}| 作者：{{ post.author }}{% endif %}</small>
+        <div class="post-content">
+            {{ post.content | markdown }}
+        </div>
+        <hr/>
+        <h6>{{ post.slug }}</h6>
+    {% empty %}
+        <p style="color:#64748b;">目前還沒有文章，快來發表第一篇吧！</p>
+    {% endfor %}
+
+{% endblock 'content' %}

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>張貼文章 - DjangoBlog</title>
+
+    <!-- EasyMDE：所見即所得 Markdown 編輯器 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/easymde/dist/easymde.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #0f1117;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+
+        /* 頂部導覽列 */
+        .navbar {
+            background: rgba(15, 17, 23, 0.95);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0 2rem;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+        }
+
+        .navbar-brand {
+            font-size: 1.25rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .navbar-actions a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .navbar-actions a:hover {
+            color: #e2e8f0;
+        }
+
+        /* 主內容區 */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+        }
+
+        /* 頁面標題 */
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 0.4rem;
+        }
+
+        .page-header p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* 表單卡片 */
+        .form-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input[type="text"] {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: #e2e8f0;
+            font-size: 1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        .form-group input[type="text"]:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        .form-group input[type="text"]::placeholder {
+            color: #475569;
+        }
+
+        /* EasyMDE 編輯器樣式覆寫（深色主題） */
+        .EasyMDEContainer .CodeMirror {
+            background: rgba(255, 255, 255, 0.04);
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0 0 8px 8px;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 0.95rem;
+            min-height: 320px;
+        }
+
+        .EasyMDEContainer .editor-toolbar {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: none;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .EasyMDEContainer .editor-toolbar button {
+            color: #94a3b8 !important;
+        }
+
+        .EasyMDEContainer .editor-toolbar button:hover,
+        .EasyMDEContainer .editor-toolbar button.active {
+            background: rgba(99, 102, 241, 0.2) !important;
+            color: #6366f1 !important;
+        }
+
+        .EasyMDEContainer .editor-preview {
+            background: #0f1117;
+            color: #e2e8f0;
+        }
+
+        .EasyMDEContainer .editor-preview pre {
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* 按鈕列 */
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 0.75rem 1.75rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.06);
+            color: #94a3b8;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+        }
+
+        /* 提示文字 */
+        .hint {
+            font-size: 0.8rem;
+            color: #475569;
+            margin-top: 0.4rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <nav class="navbar">
+        <a href="/" class="navbar-brand">✍️ DjangoBlog</a>
+        <div class="navbar-actions">
+            <a href="/">← 返回首頁</a>
+        </div>
+    </nav>
+
+    <!-- 主內容 -->
+    <div class="container">
+        <div class="page-header">
+            <h1>📝 張貼新文章</h1>
+            <p>使用 Markdown 格式撰寫，左側編輯、右側即時預覽</p>
+        </div>
+
+        <div class="form-card">
+            <form method="POST" action="">
+                {% csrf_token %}
+
+                <!-- 標題 -->
+                <div class="form-group">
+                    <label for="id_title">文章標題</label>
+                    <input
+                        type="text"
+                        id="id_title"
+                        name="title"
+                        placeholder="輸入文章標題..."
+                        required
+                    >
+                </div>
+
+                <!-- Slug -->
+                <div class="form-group">
+                    <label for="id_slug">Slug（網址識別碼）</label>
+                    <input
+                        type="text"
+                        id="id_slug"
+                        name="slug"
+                        placeholder="my-first-post"
+                    >
+                    <p class="hint">用於 URL，只能包含英文、數字與連字號，例如：my-first-post</p>
+                </div>
+
+                <!-- Markdown 編輯器 -->
+                <div class="form-group">
+                    <label for="id_content">文章內容（Markdown）</label>
+                    <textarea id="id_content" name="content"></textarea>
+                </div>
+
+                <!-- 送出按鈕 -->
+                <div class="form-actions">
+                    <a href="/" class="btn btn-secondary">取消</a>
+                    <button type="submit" class="btn btn-primary">🚀 發表文章</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- EasyMDE 初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/easymde/dist/easymde.min.js"></script>
+    <script>
+        const easyMDE = new EasyMDE({
+            element: document.getElementById('id_content'),
+            placeholder: '開始撰寫文章...\n\n支援 Markdown 語法，例如：\n# 大標題\n## 小標題\n**粗體** *斜體*\n- 清單項目',
+            spellChecker: false,
+            autosave: {
+                enabled: true,
+                uniqueId: 'djangoblog-create-post',
+                delay: 1000,
+            },
+            toolbar: [
+                'bold', 'italic', 'heading', '|',
+                'quote', 'unordered-list', 'ordered-list', '|',
+                'link', 'image', '|',
+                'preview', 'side-by-side', 'fullscreen', '|',
+                'guide'
+            ],
+        });
+    </script>
+
+</body>
+</html>
