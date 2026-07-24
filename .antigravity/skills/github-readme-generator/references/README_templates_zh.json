@@ -1,0 +1,9 @@
+{
+    "project_sections": {
+        "header": "# 🚀 [專案名稱]\n\n> [簡短且吸引人的單行專案描述。]\n\n",
+        "badge_section": "[![GitHub license](https://img.shields.io/github/license/[username]/[repo])](https://github.com/[username]/[repo]/blob/main/LICENSE) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)\n\n",
+        "agent_generation_notice": "### 🤖 Antigravity Agent 自動生成\n\n> **⚠️ 重要注意事項**：此 `README.md` 是由 **Antigravity IDE AI 代理**自主建構並維護的。其結構專門用來生成主要的 **GitHub README** 說明頁面，確保直接從程式碼庫元數據中呈現最新的依賴關係和安裝說明。\n\n---\n\n",
+        "table_of_contents": "## 📝 目錄\n- [關於](#-about)\n- [開始使用](#-getting-started)\n- [部署](#-deployment)\n- [使用方法](#-usage)\n- [貢獻指南](#-contributing)\n\n",
+        "getting_started": "## 🏁 開始使用\n\n### 前置條件\n[列出所需的軟體，例如：Node.js, Python, Docker]\n\n### 安裝步驟\n```bash\n[安裝步驟，例如：npm install, pip install]\n```\n\n"
+    }
+}
